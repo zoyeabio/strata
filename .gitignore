@@ -7,3 +7,7 @@ hugo_stats.json
 __pycache__/
 # Agent working memory (project-local, never commit)
 .workbuddy-ai/
+
+# 记忆系统文件(本机私有,不入公共仓库)
+AGENTS.md
+progress.jsonl
