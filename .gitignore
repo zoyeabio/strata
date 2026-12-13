@@ -11,3 +11,6 @@ __pycache__/
 # 记忆系统文件(本机私有,不入公共仓库)
 AGENTS.md
 progress.jsonl
+
+# 本机开发辅助(不入公共仓库): 主题预览脚本, 与本主题功能无关
+scripts/dev-preview.sh
