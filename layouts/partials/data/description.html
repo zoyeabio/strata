@@ -13,9 +13,15 @@
             is what lands in a search snippet. On the home page the two collapse
             into "Title — Title", but only for a site that cleared its own
             description, so the trade stays acceptable.
-             .Description is deliberately not consulted either: Hugo fills it from
-             the same `description` front matter key as .Params.description, so it
-             can never win the fallback.
+             .Params.description and .Params.summary were deprecated in Hugo 0.169
+             (removed in a future release), so the resolver leads with the Page
+             methods that replace them — .Description and .RawSummary — and falls
+             back to index .Params so a `params:`-nested value (a documented form
+             the fixture exercises) keeps working until Hugo removes the key.
+             .Description reads the same `description` front matter key as the
+             deprecated .Params.description; .RawSummary is non-empty only when
+             the page sets `summary`, and unlike .Summary it never auto-cuts the
+             body.
              summary also feeds data/summary.html, which renders it as the
              reader-facing standfirst. A page may therefore set description,
              summary, both, or neither, and when both are set they may differ:
@@ -25,5 +31,5 @@
   Called by: head/head.html, head/schema.html, opengraph.html
 */ -}}
 {{- $page := . }}
-{{- $desc := $page.Params.description | default $page.Params.summary }}
+{{- $desc := $page.Description | default (index $page.Params "description") | default (index $page.Params "summary") }}
 {{- return ($desc | plainify | replaceRE "^\\s+|\\s+$" "") }}

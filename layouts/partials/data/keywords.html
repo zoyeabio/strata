@@ -5,8 +5,11 @@
             else params.tags. Hugo splits a bare keywords string on whitespace
             and a bare tags string on commas, so keywords must be written as a
             list and a tags string arrives untrimmed; both forms are normalised,
-            with each item whitespace-trimmed, inner whitespace collapsed to one
-            space, and blanks and duplicates are
+            .Params.keywords was deprecated in Hugo 0.169 (removed later);
+            .Keywords returns the top-level keywords as a []string (empty when
+            unset, never nil); a `params:`-nested keywords keeps working through
+            index .Params. Either way each item is whitespace-trimmed, inner
+            whitespace collapsed to one space, and blanks and duplicates are
             dropped — the meta value is a single attribute, so repeated items
             are pure noise.
             Template strings follow Go escaping, so the whitespace class is
@@ -19,7 +22,7 @@
 */ -}}
 {{- $page := . }}
 {{- $out := slice }}
-{{- $raw := $page.Params.keywords | default $page.Params.tags }}
+{{- $raw := $page.Keywords | default (index $page.Params "keywords") | default $page.Params.tags }}
 {{- if $raw }}
   {{- $list := split (printf "%s" $raw) "," }}
   {{- if reflect.IsSlice $raw }}{{ $list = $raw }}{{ end }}

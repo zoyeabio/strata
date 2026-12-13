@@ -25,6 +25,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Hugo 0.169+ deprecation warnings removed from the metadata resolvers.**
+  `data/description.html`, `data/keywords.html` and `data/summary.html` no
+  longer read `.Params.description`, `.Params.keywords` or `.Params.summary`,
+  which Hugo deprecates in 0.169. They lead with the `.Description` and
+  `.Keywords` Page methods and fall back to `index .Params`, so a
+  `params:`-nested value keeps working; `.RawSummary` is deliberately not
+  used because it exists only after Hugo 0.167, the theme's floor. No output
+  changes; the four warnings are gone and the resolvers build on 0.167 and
+  0.172 alike.
 - YouTube's `start` parameter and documentation now consistently accept
   non-negative seconds, including zero.
 - New-site CI installs the PyYAML dependency required by content validation.

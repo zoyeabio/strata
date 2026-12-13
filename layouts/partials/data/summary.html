@@ -14,4 +14,11 @@
   Called by: _default/single.html
 */ -}}
 {{- $page := . -}}
-{{- return ($page.Params.summary | plainify | replaceRE "^\\s+|\\s+$" "") -}}
+{{- /* .Params.summary was deprecated in Hugo 0.169, and .RawSummary does not exist
+       until a later Hugo than the theme's 0.167.0 floor — so neither is usable
+       across the supported range. index .Params reads the merged params map
+       (top-level and `params:`-nested alike, the same value the deprecated key
+       returned) on every Hugo version with no deprecation warning, and it never
+       auto-cuts the body: a page without `summary` stays empty. */ -}}
+{{- $s := index $page.Params "summary" -}}
+{{- return ($s | plainify | replaceRE "^\\s+|\\s+$" "") -}}
