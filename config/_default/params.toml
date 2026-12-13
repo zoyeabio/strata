@@ -48,6 +48,10 @@ description = "A Hugo theme for content sites."
 defaultSocialImage = ""
 twitterSite = ""
 twitterCreator = ""
+# Cache-busting query string (?v=...) for static favicons; faviconVersion wins
+# over assetVersion when both are set, and both default to "1" in the partial.
+assetVersion = ""
+faviconVersion = ""
 customCSS = []
 
 [header]
