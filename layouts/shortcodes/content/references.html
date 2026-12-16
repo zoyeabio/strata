@@ -1,0 +1,39 @@
+{{- /*
+  Shortcode: content/references
+  Role:      Foldable academic references / citations block.
+             Counts numbered list items in Inner unless `count` is provided,
+             and renders a semantic <details class="references-collapse"> block
+             styled by assets/css/components/article.css.
+  Parameters
+    title (string, optional): Heading label, default "References & Scientific Citations"
+    count (int, optional):    Override citation count; auto-counted from numbered items if omitted
+    open  (bool, optional):   Whether expanded by default (false)
+  Inner:
+    Markdown numbered list of citations
+  Called by: content markdown, e.g.
+    {{< content/references >}}
+    1. Author et al. (2024)...
+    {{< /content/references >}}
+*/ -}}
+{{- $title := .Get "title" | default "References & Scientific Citations" -}}
+{{- $open := .Get "open" | default false -}}
+{{- $raw := strings.TrimSpace .Inner -}}
+{{- if not $raw -}}
+  {{- errorf "content/references shortcode: citation list is required (%s)" .Position -}}
+{{- end -}}
+{{- $count := .Get "count" -}}
+{{- if not $count -}}
+  {{- $matches := findRE `(?m)^\s*\d+\.\s+` $raw -}}
+  {{- $count = len $matches -}}
+{{- end -}}
+{{- $label := $title -}}
+{{- if gt (int $count) 0 -}}
+  {{- $noun := cond (eq (int $count) 1) "Citation" "Citations" -}}
+  {{- $label = printf "%s (%d %s)" $title (int $count) $noun -}}
+{{- end -}}
+<details class="references-collapse"{{ if $open }} open{{ end }}>
+  <summary><strong>{{ $label }}</strong></summary>
+  <div class="references-body">
+{{ .Inner | markdownify }}
+  </div>
+</details>

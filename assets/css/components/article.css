@@ -141,4 +141,76 @@ article.page--wide > .article__content {
   font-weight: 500;
   line-height: 1.35;
 }
+
+/* Foldable academic references block inside article prose. */
+details.references-collapse {
+  max-width: var(--prose-measure, 720px);
+  margin-top: 2.5rem;
+  margin-bottom: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--surface);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+details.references-collapse[open] {
+  padding-bottom: 1.25rem;
+  background-color: var(--page-bg);
+  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+}
+
+details.references-collapse summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  outline: none;
+  user-select: none;
+}
+
+details.references-collapse summary::-webkit-details-marker {
+  display: none;
+}
+
+details.references-collapse summary::before {
+  content: "▶";
+  font-size: 0.75rem;
+  opacity: 0.7;
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+
+details.references-collapse[open] summary::before {
+  transform: rotate(90deg);
+}
+
+details.references-collapse .references-body {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+details.references-collapse ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+details.references-collapse li {
+  margin-bottom: 0.5rem;
+}
+
+details.references-collapse a {
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+details.references-collapse a:hover {
+  text-decoration: underline;
+}
 }

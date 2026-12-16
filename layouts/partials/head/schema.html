@@ -44,6 +44,22 @@
 {{- end }}
 {{- $org = merge $org (dict "logo" $logoURL) }}
 {{- end }}
+{{- with site.Params.footer.company }}
+  {{- with .email }}{{- $org = merge $org (dict "email" .) }}{{- end }}
+  {{- with .phone }}{{- $org = merge $org (dict "telephone" .) }}{{- end }}
+  {{- if or .email .phone }}
+    {{- $cp := dict "@type" "ContactPoint" "contactType" "customer service" }}
+    {{- with .email }}{{- $cp = merge $cp (dict "email" .) }}{{- end }}
+    {{- with .phone }}{{- $cp = merge $cp (dict "telephone" .) }}{{- end }}
+    {{- $org = merge $org (dict "contactPoint" $cp) }}
+  {{- end }}
+  {{- with .address }}
+    {{- $addr := strings.TrimSpace (replaceRE `\s*<br\s*/?>\s*` ", " .) }}
+    {{- if $addr }}
+      {{- $org = merge $org (dict "address" (dict "@type" "PostalAddress" "streetAddress" $addr)) }}
+    {{- end }}
+  {{- end }}
+{{- end }}
 {{- $graph = append $org $graph }}
 {{- $webpage := dict
     "@context" "https://schema.org"

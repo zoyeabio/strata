@@ -149,6 +149,21 @@ filters: a challenge (Cloudflare Turnstile or hCaptcha are the
 privacy-friendly ones), or a one-time token your endpoint issues on `GET`
 and checks on `POST`, so a bot that never ran the page has nothing to send.
 
+## content/references
+
+Foldable academic references and citations block.
+
+| Parameter | Notes |
+|---|---|
+| `title` | Heading label, default `"References & Scientific Citations"` |
+| `count` | Optional override; auto-counted from numbered items when omitted |
+| `open` | Whether the widget renders expanded, default `false` |
+
+{{< content/references >}}
+1. Swanson KS et al. (2020). The International Scientific Association for Probiotics and Prebiotics (ISAPP) consensus statement on the definition and scope of synbiotics. *Nat Rev Gastroenterol Hepatol*.
+2. Salminen S et al. (2021). The International Scientific Association of Probiotics and Prebiotics (ISAPP) consensus statement on the definition and scope of postbiotics. *Nat Rev Gastroenterol Hepatol*.
+{{< /content/references >}}
+
 ## interactive/faq
 
 Semantic question/answer disclosure widget.

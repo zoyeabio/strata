@@ -40,7 +40,7 @@
     <h2 class="card__title">
       <a class="card__link" href="{{ $page.RelPermalink }}">{{ $page.Title | emojify }}</a>
     </h2>
-    {{- if not $page.Date.IsZero }}
+    {{- if and site.Params.list.showDate (not $page.Date.IsZero) }}
     <p class="card__date">
       <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format $dateFormat }}</time>
     </p>
