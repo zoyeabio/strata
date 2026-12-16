@@ -23,6 +23,22 @@ New content does not put images under `content/`. A sibling image beside
 `index.md` remains readable only for migration compatibility with older sites;
 the scaffold and `place-image.sh` never create one.
 
+### Non-content assets
+
+Station chrome that never enters the responsive pipeline lives in
+`static/images/`: favicons, `static/images/team/`, `static/images/reviewers/`,
+and section-level infographics served untouched. Hugo copies `static/`
+verbatim, so a `static/images/` file is a direct URL, not a processed variant.
+
+The brand logo is the exception. The header and the Open Graph block render it
+through `resources.Get`, which resolves from the asset tree only, so
+`site.Params.logo` must point at an asset under `assets/images/` (for example
+`assets/images/logo.svg`) and must never live in `static/`.
+
+Content images (article hero or body figure) always belong under
+`assets/images/`; `static/images/` is reserved for favicon, people portraits
+and other non-article chrome — never for article figures, heroes or the logo.
+
 ## Resolution order
 
 Every reference (`featureimage`, figure shortcode, markdown image) resolves

@@ -114,7 +114,7 @@ validated with the theme rather than drift in a separate tree:
 |---|---|
 | [installation](exampleSite/content/docs/installation.md) | Module setup, taxonomy contract, first build |
 | [configuration](exampleSite/content/docs/configuration.md) | Site params, front matter keys, site hooks |
-| [images](exampleSite/content/docs/images.md) | Image storage, ladder, cropping, roles |
+| [images](exampleSite/content/docs/images.md) | Image storage (assets vs static), resolution order, ladder, cropping, roles |
 | [typography](exampleSite/content/docs/typography.md) | Type scale, prose width, system fonts |
 | [customization](exampleSite/content/docs/customization.md) | Colour schemes, CSS variables, custom CSS |
 | [shortcodes](exampleSite/content/docs/shortcodes.md) | Shortcode reference and supported parameters |
