@@ -9,3 +9,14 @@
 [module.hugoVersion]
   extended = true
   min = "0.167.0"
+
+# Machine-readable site index for generative engines. A site that declares
+# its own [outputs] replaces this list, so keep "LLMS" there as well.
+[outputs]
+  home = ["HTML", "RSS", "LLMS"]
+
+[outputFormats.LLMS]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true

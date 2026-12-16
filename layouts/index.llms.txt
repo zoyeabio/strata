@@ -1,0 +1,20 @@
+{{- /*
+  llms.txt — machine-readable site index for generative engines.
+  Follows the llmstxt.org shape: H1 site name, blockquote summary, one H2
+  per section, then markdown links with a one-line description. Only
+  regular pages are listed; pagination aliases, taxonomy terms and the 404
+  stay out so an agent sees stable, canonical URLs.
+*/ -}}
+# {{ site.Title }}
+{{ with site.Params.description }}
+> {{ . | plainify | chomp }}
+{{ end }}
+{{- range site.Sections }}
+{{- $pages := where site.RegularPages "Section" .Section }}
+{{- if $pages }}
+## {{ .Title }}
+{{- range $pages }}
+- [{{ .Title }}]({{ .Permalink }}){{ with partial "data/description.html" . }}: {{ . | plainify | replaceRE `\s+` " " | truncate 160 }}{{ end }}
+{{- end }}
+{{- end }}
+{{- end }}

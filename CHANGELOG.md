@@ -9,11 +9,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`llms.txt` site index.** The theme registers an `LLMS` output format for
+  the home page and ships `layouts/index.llms.txt`, which lists every regular
+  page per section with a one-line description in the llmstxt.org shape.
+  Pagination aliases, taxonomy terms and the 404 stay out. A site that
+  declares its own `[outputs]` replaces the theme list, so it must keep
+  `LLMS` there.
 - **Key takeaways component and structured `abstract` metadata.** Long articles can render an accessible key-takeaways callout above the body. It accepts inline Markdown for readers and normalizes plain text for `Article.abstract` JSON-LD.
 - **Privacy-enhanced, responsive YouTube embed (`youtube` shortcode).** Displays an accessible 16:9 poster and play control with zero upfront third-party requests or tracking cookies, deferring the `https://www.youtube-nocookie.com` player until activation.
 
 ### Changed
 
+- **Paginated pages are noindex.** Pages from `/page/2/` onward emit
+  `noindex, follow` so crawlers index the collection root instead of each
+  page of a pager. A page-level `robots` value still wins, and the site-wide
+  default no longer overrides the pagination decision.
+- **Ad units reserve height by default.** The `ads` shortcode now emits
+  `min-height:280px` for `format="auto"` units, matching the configured slot
+  partial, so an unloaded ad cannot shift layout. Pass `minHeight="0"` to opt
+  out.
 - **YouTube embeds are first-party until activation.** The shortcode no longer
   fetches a YouTube thumbnail or preconnects on hover. It uses a resilient
   ordinary-link fallback, creates the privacy-enhanced iframe only on click,

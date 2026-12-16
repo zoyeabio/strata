@@ -29,6 +29,10 @@
        image preview — Google Discover asks for it and the theme's hero and
        social preview are both wide enough to earn it */ -}}
   {{- $robots := cond (eq .Kind "404") "noindex, follow" (or .Params.robots site.Params.robots) }}
+  {{- if $meta.paged }}
+    {{- $robots = "noindex, follow" }}
+    {{- with .Params.robots }}{{ $robots = . }}{{ end }}
+  {{- end }}
   {{- with $robots }}
   <meta name="robots" content="{{ . }}">
   {{- else }}

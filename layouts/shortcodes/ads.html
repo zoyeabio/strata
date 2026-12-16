@@ -7,8 +7,9 @@
   Parameters
     slot      (string, required) — the ad slot ID from the AdSense dashboard
     format    (string, optional) — data-ad-format, default "auto"
-    minHeight (string, optional) — reserve vertical space up front
-                (e.g. "250px") so the ad iframe cannot shift layout (CLS)
+    minHeight (string, optional) — reserve vertical space up front so the
+                ad iframe cannot shift layout (CLS); defaults to "280px",
+                pass "0" to opt out
 
   Site config [ads] client (string, required) — the "ca-pub-…" publisher
   ID, shape-checked here and in head.html so a malformed ID fails the
@@ -42,10 +43,12 @@
 {{- else if not (findRE `^\d+$` $slot) -}}
   {{- errorf "ads shortcode: slot %q is not the numeric ID from the AdSense dashboard (%s)" $slot .Position -}}
 {{- end -}}
+{{- $minHeight := .Get "minHeight" | default "280px" -}}
+{{- if eq $minHeight "0" -}}{{- $minHeight = "" -}}{{- end -}}
 {{- if not (findRE `^ca-pub-\d{16}$` $client) -}}
   {{- errorf "ads shortcode: client %q does not look like a ca-pub-… publisher ID (that is ca-, then pub-, then 16 digits — AdSense for Platforms' ca-host-pub-… belongs in data-ad-host, never here); fix site.Params.ads.client (%s)" $client .Position -}}
 {{- end -}}
-<ins class="adsbygoogle" data-strata-ad-unit style="display:block{{ with .Get "minHeight" }};min-height:{{ . }}{{ end }}" data-ad-client="{{ $client }}" data-ad-slot="{{ $slot }}" data-ad-format="{{ .Get "format" | default "auto" }}"></ins>
+<ins class="adsbygoogle" data-strata-ad-unit style="display:block{{ with $minHeight }};min-height:{{ . }}{{ end }}" data-ad-client="{{ $client }}" data-ad-slot="{{ $slot }}" data-ad-format="{{ .Get "format" | default "auto" }}"></ins>
 {{- with resources.Get "js/ads.js" }}
 {{- $js := . | fingerprint "sha512" }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" data-ads-consent="{{ $consent }}"></script>

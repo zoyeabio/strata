@@ -12,7 +12,7 @@ ignoreLogs = ['warning-goldmark-raw-html']
   pagerSize = 5
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS", "JSON", "LLMS"]
 
 [module]
   proxy = "direct"
