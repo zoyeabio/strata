@@ -45,6 +45,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The default CSP no longer permits the retired YouTube thumbnail origin or a
   pre-activation connection to YouTube.
 
+## [0.3.7] - 2026-12-15
+
+### Added
+
+- **`list.showDate` switch.** Card dates in list and related grids are now
+  opt-in. The theme's `[list]` defaults set it to `false`, so a card title is
+  not pushed below a date line unless a site asks for one.
+- **Organization contact structured data.** `footer.company.email`, `phone`
+  and `address` now populate `Organization.email`, `telephone`, a
+  `ContactPoint` and a `PostalAddress` in the JSON-LD graph.
+- **`content/references` shortcode.** Renders a foldable, counted citation
+  block above article prose, styled by `assets/css/components/article.css`.
+- **YouTube icon.** `youtube` joins the bundled icon set.
+
+### Changed
+
+- **Asset storage guidance.** The images documentation now separates `assets/`
+  from `static/`, including the logo location and resolution order.
+
+### Fixed
+
+- **Theme smoke test tracks the new defaults.** The fixture enables
+  `list.showDate` so the dateFormat contract still has cards to assert, and
+  the crawlable-email sweep exempts JSON-LD, where `footer.company.email` is
+  published on purpose.
+
 ## [0.3.1] - 2026-10-30
 
 ### Fixed

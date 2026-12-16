@@ -700,13 +700,16 @@ fi
 #     means some outlet leaked one without a link at all — sitemap, feed,
 #     search index and every future export pass through the same net. &#64;
 #     decodes only when a reader follows the link; share links (mailto:?body=…)
-#     carry no address and must stay unharmed.
+#     carry no address and must stay unharmed. JSON-LD is exempt: an
+#     Organization contactPoint email is published on purpose through
+#     footer.company, and structured data has no clickable surface to hide.
 if sweep_out=$(python3 - "$OUT" <<'PY'
 import sys, pathlib, re
 out = pathlib.Path(sys.argv[1])
 bad = []
 raw_href = re.compile(r'href="mailto:[^"]*@', re.I)
 address = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
+jsonld = re.compile(r'(?is)<script[^>]+type="application/ld\+json"[^>]*>.*?</script>')
 text_exts = {'.html', '.xml', '.json', '.txt', '.js', '.css', '.svg', '.webmanifest'}
 files = 0
 for page in out.rglob('*'):
@@ -714,6 +717,8 @@ for page in out.rglob('*'):
         continue
     files += 1
     text = page.read_text(errors='ignore')
+    if page.suffix == '.html':
+        text = jsonld.sub('', text)
     for pat, why in ((raw_href, 'bare @ in mailto href'),
                      (address, 'email-shaped address')):
         hit = pat.search(text)

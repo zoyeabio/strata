@@ -16,6 +16,7 @@ schemaLogo = "/android-chrome-512x512.png"
   cardView = true
   showBreadcrumbs = true
   showHero = true
+  showDate = true
 
 [article]
   showBreadcrumbs = true
