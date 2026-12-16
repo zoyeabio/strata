@@ -1,5 +1,5 @@
 ---
-title: "Typography"
+title: "Type Scale"
 description: "The type scale, the prose width, and the system font stack."
 keywords: ["typography", "type", "fonts"]
 weight: 40

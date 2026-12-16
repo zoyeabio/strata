@@ -9,13 +9,14 @@
 {{- $description := partial "data/description.html" $page -}}
 {{- if not $description -}}
   {{- if eq $page.Kind "term" -}}
-    {{- $description = printf "Articles about %s on %s." $page.LinkTitle site.Title -}}
+    {{- $description = printf "%s articles on %s. %d posts collected under this topic, newest first." $page.LinkTitle site.Title (len $page.Pages) -}}
   {{- else if eq $page.Kind "taxonomy" -}}
-    {{- $description = printf "Browse %s on %s." $page.LinkTitle site.Title -}}
+    {{- $description = printf "Browse %s on %s. %d topics grouped by subject, each with its own article list." $page.LinkTitle site.Title (len $page.Pages) -}}
   {{- else -}}
     {{- $description = site.Params.description | default (printf "%s — %s" $page.Title site.Title) -}}
   {{- end -}}
 {{- end -}}
+{{- $description = $description | truncate 160 -}}
 {{- $url := $page.Permalink -}}
 {{- $pager := false -}}
 {{- $paged := false -}}

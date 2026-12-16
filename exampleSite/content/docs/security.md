@@ -1,6 +1,6 @@
 ---
 title: "Security"
-description: "The response headers the theme ships, the strict Content-Security-Policy, how published email addresses resist harvesting, and which Cloudflare limits actually bind."
+description: "The response headers the theme ships, the strict Content-Security-Policy, email address protection, and the Cloudflare limits that bind."
 keywords: ["security", "csp", "headers", "cloudflare", "hosting", "harvesting", "email"]
 weight: 80
 ---

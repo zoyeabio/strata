@@ -4,6 +4,10 @@
 # example sets differently, so a key left out here inherits the theme default.
 # Delete this file and the theme still builds.
 description = "A content-first Hugo theme for independent sites. This site is the theme's own example: every page exercises a real feature."
+
+# Home page <title>; falls back to the language title when unset.
+homeTitle = "Strata — a Hugo theme for small independent sites"
+
 # Header wordmark. It may be wide because it is only a display asset.
 logo = "images/logo.svg"
 # Dedicated square Organization.logo for structured data. This file is also

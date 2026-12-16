@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`homeTitle` site param.** The home page can now carry its own `<title>`
+  without renaming the brand used in every other page title; empty falls back
+  to the language title.
 - **`llms.txt` site index.** The theme registers an `LLMS` output format for
   the home page and ships `layouts/index.llms.txt`, which lists every regular
   page per section with a one-line description in the llmstxt.org shape.
@@ -20,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Longer generated descriptions for taxonomy and term pages.** The automatic
+  description now names the article count and the topic instead of a bare
+  "Articles about X", keeping taxonomy pages above the usual snippet floor.
 - **Paginated pages are noindex.** Pages from `/page/2/` onward emit
   `noindex, follow` so crawlers index the collection root instead of each
   page of a pager. A page-level `robots` value still wins, and the site-wide

@@ -23,6 +23,10 @@ defaultAppearance = "light"
 autoSwitchAppearance = true
 dateFormat = "2006-01-02"
 robots = "index, follow, max-image-preview:large"
+# Home page <title>. Empty falls back to the language title, so a site can give
+# search engines a longer, descriptive home title without renaming the brand
+# used in every other page title.
+homeTitle = ""
 # Links to another host open in a new tab, so a reference never takes a reader
 # out of the article they are mid-way through. Internal and mailto links always
 # navigate in place — site navigation must stay in the tab.

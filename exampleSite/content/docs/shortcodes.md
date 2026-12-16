@@ -1,5 +1,5 @@
 ---
-title: "Shortcodes"
+title: "Shortcode Reference"
 description: "Every shortcode, with its parameters and the syntax that builds."
 keywords: ["shortcodes", "reference", "syntax"]
 weight: 60

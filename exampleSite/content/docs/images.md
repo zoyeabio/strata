@@ -1,5 +1,5 @@
 ---
-title: "Images"
+title: "Image Handling"
 description: "Storage rules, resolution order, the variant ladder, and image roles."
 keywords: ["images", "pipeline", "ladder", "roles"]
 weight: 30
