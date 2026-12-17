@@ -4,13 +4,25 @@
   decoded a base64 payload through the footer script, which left an empty
   anchor on every page where that script was absent.
 
-  Usage: email user="info" domain="example.com" (both parameters required;
-  a missing one stops the build)
+  Usage: email [user="info" domain="example.com"] (both parameters optional;
+  omitting them reads site.Params.footer.company.email, so the address is
+  configured once instead of repeated in every page that shows it)
 
   Called by: content markdown
 */ -}}
 {{- $user := .Get "user" -}}
 {{- $domain := .Get "domain" -}}
+{{- if not (and $user $domain) -}}
+  {{- with site.Params.footer.company -}}
+    {{- with .email -}}
+      {{- $parts := split . "@" -}}
+      {{- if eq (len $parts) 2 -}}
+        {{- $user = index $parts 0 -}}
+        {{- $domain = index $parts 1 -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- if and $user $domain -}}
 {{- /*
   The &#64; separator is literal template text on purpose: html/template
@@ -20,5 +32,5 @@
 */ -}}
 <a class="email-link" href="mailto:{{ $user }}&#64;{{ $domain }}">{{ $user }}&#64;{{ $domain }}</a>
 {{- else -}}
-  {{- errorf "email shortcode: requires user and domain, e.g. {{< email user=\"info\" domain=\"example.com\" >}} (%s)" .Position -}}
+  {{- errorf "email shortcode: no address — pass user and domain, or set site.Params.footer.company.email (%s)" .Position -}}
 {{- end -}}

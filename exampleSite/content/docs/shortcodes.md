@@ -198,10 +198,19 @@ Call-to-action banner.
 Obfuscated mailto link (HTML entities, no JavaScript).
 
 ```
+{{</* email */>}}
+```
+
+Both parameters are optional. Without them the shortcode reads
+`site.Params.footer.company.email`, so a site states its address once and every
+page that shows it stays in sync:
+
+```
 {{</* email user="info" domain="example.com" */>}}
 ```
 
-Both parameters required; a missing one fails the build.
+Explicit parameters win over the configured address; with neither, the build
+fails.
 
 ## ads
 
