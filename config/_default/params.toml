@@ -41,6 +41,12 @@ rtl = false
 allowRemoteImages = false
 disableImageOptimization = false
 disableTextInHeader = false
+
+# Widest header wordmark re-encoded from a raster source, in pixels. The brand
+# renders at --brand-logo-height (32px) with width auto, so 320 covers a 2×
+# display of a 4:1 wordmark; the source file is never shipped as-is. SVG logos
+# are unaffected.
+logoMaxWidth = 320
 enableSearch = false
 enableA11y = false
 logo = ""

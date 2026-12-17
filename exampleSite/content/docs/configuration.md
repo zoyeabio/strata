@@ -83,6 +83,7 @@ Additional cascade rules can be separate blocks in the same winning array.
 | `defaultAppearance` | `"light"` | Initial colour scheme before the stored preference is read: `light`, `dark`, or `auto` to follow the OS until the visitor toggles |
 | `autoSwitchAppearance` | `true` | Follow the OS preference until the visitor toggles |
 | `logo` | `""` | Asset path to a logo image; rendered in the header. The site title always renders when no logo resolves |
+| `logoMaxWidth` | `320` | Widest re-encoded wordmark, in pixels. A raster `logo` is resized to this width and written as WebP, because the header renders it at `--brand-logo-height` (32px) with `width: auto` — a 1027×299 PNG otherwise ships 84KB for a 110px slot. SVG logos keep their vector path |
 | `schemaLogo` | `""` | Dedicated `Organization.logo` URL or asset path. Use a crawlable square raster image at least 112×112; do not reuse a wide header wordmark merely because it looks right on screen |
 | `disableTextInHeader` | `false` | Hide the site title when (and only when) a logo is present |
 | `copyright` | `"© { year } Strata"` | Footer line; `{ year }` is replaced with the current year. Empty or absent falls back to `© {year} {site title}` |

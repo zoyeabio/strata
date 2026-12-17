@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Header wordmark re-encoded at `logoMaxWidth`.** A raster `logo` used to
+  ship at its source size on every page: a 1027×299 PNG cost 84KB in a 110px
+  slot rendered at `--brand-logo-height`. Rasters are now resized to
+  `logoMaxWidth` (320 by default) and written as WebP once; SVG keeps its
+  vector path. Femalebiome drops 74KB of image payload per page.
 - **`interactive/email` reads the configured address.** Called without
   parameters it uses `site.Params.footer.company.email`, so the footer, the
   schema markup and every page that prints the address share one value instead

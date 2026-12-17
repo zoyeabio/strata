@@ -19,9 +19,17 @@
 */ -}}
 {{- $logo := "" }}
 {{- $hasLogo := false }}
+{{- /* The wordmark renders at --brand-logo-height (32px), so a raster source
+       arrives on every page at its full size — a 1027px PNG weighs 84KB for a
+       110px slot. Rasters are re-encoded once at logoMaxWidth and WebP; SVG
+       keeps its vector path. */ -}}
+{{- $logoWidth := int (site.Params.logoMaxWidth | default 320) }}
 {{- with site.Params.logo }}
 {{- with resources.Get . }}
 {{- $logo = . }}
+{{- if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") (gt .Width $logoWidth) }}
+{{- $logo = .Resize (printf "%dx webp q90" $logoWidth) }}
+{{- end }}
 {{- $hasLogo = true }}
 {{- end }}
 {{- end }}
