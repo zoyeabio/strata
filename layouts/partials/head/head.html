@@ -18,7 +18,7 @@
   {{ end }}
 
   {{- $meta := partial "data/head-metadata.html" . }}
-  <title>{{ if .IsHome }}{{ site.Params.homeTitle | default site.Title | emojify }}{{ else }}{{ $meta.title | emojify }} · {{ site.Title | emojify }}{{ end }}</title>
+  <title>{{ if .IsHome }}{{ site.Params.homeTitle | default $meta.title | default site.Title | emojify }}{{ else }}{{ $meta.title | emojify }} · {{ site.Title | emojify }}{{ end }}</title>
 
   <meta name="description" content="{{ $meta.description }}">
   {{- $kw := partial "data/keywords.html" . }}

@@ -23,6 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Home page `<title>` falls back to the home page title before the brand.**
+  An unset `homeTitle` now yields the `title` of `content/_index.md`, so the
+  home page can carry its full positioning phrase while inner pages keep
+  `page title · brand`. `homeTitle` still overrides both, and the brand
+  remains the last fallback.
 - **Longer generated descriptions for taxonomy and term pages.** The automatic
   description now names the article count and the topic instead of a bare
   "Articles about X", keeping taxonomy pages above the usual snippet floor.
