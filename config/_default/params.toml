@@ -50,6 +50,10 @@ logoMaxWidth = 320
 enableSearch = false
 enableA11y = false
 logo = ""
+# Dedicated Organization.description for structured data. Falls back to the
+# site description, so a publisher summary reaches search and AI answer
+# engines without a second copy of the text.
+schemaDescription = ""
 # Dedicated Organization.logo image for structured data. Keep this separate
 # from a wide header wordmark; use a crawlable square image at least 112px.
 schemaLogo = ""

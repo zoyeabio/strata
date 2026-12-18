@@ -63,6 +63,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`schemaDescription` is declared in the theme's own `params.toml`.** The
+  v0.3.14 template read the key without defining it, so the gate requiring
+  every template-read key to appear in `config/_default/params.toml` failed on
+  main. The default is empty, so consuming sites and their output are unchanged.
 - **Hugo 0.169+ deprecation warnings removed from the metadata resolvers.**
   `data/description.html`, `data/keywords.html` and `data/summary.html` no
   longer read `.Params.description`, `.Params.keywords` or `.Params.summary`,
