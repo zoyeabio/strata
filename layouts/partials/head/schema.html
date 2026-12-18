@@ -36,6 +36,9 @@
 {{- $sameAs := partial "data/samelinks.html" . }}
 {{- with $sameAs }}{{- $org = merge $org (dict "sameAs" .) }}{{- end }}
 {{- end }}
+{{- with site.Params.schemaDescription | default site.Params.description }}
+{{- $org = merge $org (dict "description" .) }}
+{{- end }}
 {{- with site.Params.schemaLogo }}
 {{- $logoRef := printf "%v" . }}
 {{- $logoURL := $logoRef | absURL }}

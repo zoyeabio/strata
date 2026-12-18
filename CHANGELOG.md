@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Organization description in the JSON-LD graph.** The Organization node
+  now carries `description`, taken from `schemaDescription` and falling back to
+  the site `description`, so search engines and AI answer engines get a one-line
+  summary of the publisher rather than just a name.
 - **Header wordmark re-encoded at `logoMaxWidth`.** A raster `logo` used to
   ship at its source size on every page: a 1027×299 PNG cost 84KB in a 110px
   slot rendered at `--brand-logo-height`. Rasters are now resized to
