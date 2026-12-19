@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Speculation Rules prefetch on hover.** The head ships a
+  `<script type="speculationrules">` block so a same-origin link hovered for a
+  moment is prefetched before the click; the page then starts on the image
+  preload instead of waiting for the HTML round trip. `[speculation]` sets
+  `prefetch` and `eagerness` (conservative, moderate, eager), and the CSP needs
+  `'inline-speculation-rules'` in `script-src`. Chrome 109 and Safari 18.2
+  honour it; other browsers ignore the block.
 - **Home page hero preload.** A home page that turns `showHero` off and places
   its hero through the `figure` shortcode now still gets a
   `<link rel="preload" as="image">` for the feature image, resolved by the same

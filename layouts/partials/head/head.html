@@ -225,4 +225,16 @@
        it, so the head ships no loader of its own. */}}
   {{- end }}
   {{- end }}
+{{/* Speculation Rules: hover a same-origin link and the browser prefetches
+     the target HTML, so the click starts on the image preload instead of
+     waiting for the document round trip. Only navigation requests are
+     affected; the prefetch never executes the target page's scripts. */}}
+{{- $spec := site.Params.speculation }}
+{{- if and $spec $spec.prefetch }}
+  {{- $eager := $spec.eagerness | default "moderate" }}
+  {{- if not (in (slice "conservative" "moderate" "eager") $eager) }}
+    {{- errorf "speculation: eagerness %q is not one of conservative, moderate, eager (%s)" $eager .Path }}
+  {{- end }}
+  <script type="speculationrules">{{ dict "prefetch" (slice (dict "source" "document" "where" (dict "href_matches" "/*") "eagerness" $eager)) | jsonify }}</script>
+{{- end }}
 </head>

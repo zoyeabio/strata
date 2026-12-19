@@ -1887,12 +1887,19 @@ fi
 
 # 49. security: static/_headers ships a strict Content-Security-Policy and no
 #     page ships an executable inline script. Together they are what make the
-#     policy enforceable. Two deliberate exceptions, both documented in
+#     policy enforceable. Three deliberate exceptions, both documented in
 #     _headers: json-ld blocks carry a non-executable script type and are
-#     exempt from script-src, and the AdSense push runs the third-party loader
-#     the ads shortcode registers.
+#     exempt from script-src, speculation rules carry their own type and are
+#     allowed by 'inline-speculation-rules', and the AdSense push runs the
+#     third-party loader the ads shortcode registers.
 assert_at "$ROOT/static" '_headers' "script-src 'self'" \
   'headers ship a strict script-src with no unsafe-inline'
+assert_at "$ROOT/static" '_headers' "script-src 'self' 'inline-speculation-rules'" \
+  'headers allow inline speculation rules'
+assert 'index.html' 'type=.?speculationrules' \
+  'home page ships speculation rules'
+assert 'index.html' '"eagerness":"moderate"' \
+  'speculation rules prefetch on hover'
 assert_at "$ROOT/static" '_headers' 'X-Content-Type-Options: nosniff' \
   'headers set nosniff'
 assert_at "$ROOT/static" '_headers' 'Referrer-Policy: strict-origin-when-cross-origin' \
@@ -1920,7 +1927,7 @@ from pathlib import Path
 bad = []
 for page in Path(sys.argv[1]).rglob("*.html"):
     for tag, body in re.findall(r"<script(?![^>]*\bsrc=)([^>]*)>(.*?)</script>", page.read_text(encoding="utf-8"), re.S):
-        if "ld+json" in tag or "adsbygoogle" in body:
+        if "ld+json" in tag or "speculationrules" in tag or "adsbygoogle" in body:
             continue
         bad.append(f"{page.name}: {body.strip()[:48]}")
 print("\n".join(bad))

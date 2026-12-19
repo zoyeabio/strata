@@ -178,6 +178,16 @@ minWords = 800
 
 # ── Keys below are lowercase: see the header comment. ──────────────────────
 
+[speculation]
+# Hover a same-origin link for a moment and the browser prefetches the target
+# HTML, so the click skips the document round trip; the page then starts on the
+# image preload instead of waiting for 37KB of HTML to arrive. "moderate"
+# fires on hover, "conservative" on pointerdown, "eager" as soon as a link is
+# in view. Needs 'inline-speculation-rules' in the CSP script-src. Chrome 109
+# and Safari 18.2 honour the block; other browsers ignore it.
+prefetch = true
+eagerness = "moderate"
+
 [image]
 # Variant widths, smallest first. Each step is capped by the source width and
 # by the role cap below, de-duplicated, and a step under 15% wider than its
