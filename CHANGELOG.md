@@ -42,6 +42,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **First-screen images decode synchronously.** An image with
+  `fetchpriority="high"` (page hero, home hero figure) now carries
+  `decoding="sync"` instead of `async`, so it paints in one step once decoded
+  rather than showing the container's placeholder first. Other images keep
+  `async`.
 - **`eagerCardCount` defaults to 2.** List pages used to load the first six
   card images eagerly. Lowering the default hands the first screen's bandwidth
   to the hero image; a site that wants the old behaviour sets the param back.

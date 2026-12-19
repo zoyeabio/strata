@@ -8,7 +8,10 @@
                     overrides img.alt; an empty string marks a decorative image
     sizes         (string, optional) — required whenever srcset is non-empty
     loading       (string, optional) — "lazy" (default) or "eager"
-    fetchpriority (string, optional) — "high", "auto" or "low"; omitted when empty
+    fetchpriority (string, optional) — "high", "auto" or "low"; omitted when empty.
+                    A "high" image also decodes synchronously, so the first
+                    screen paints the image in one step instead of showing the
+                    container's placeholder and then swapping in the picture.
     class         (string, optional) — CSS classes for the element
     width         (int, optional) — overrides the intrinsic variant width
     height        (int, optional) — overrides the intrinsic variant height
@@ -26,6 +29,6 @@
   {{- if .class }} class="{{ .class }}"{{ end }}
   alt="{{ if isset . "alt" }}{{ .alt }}{{ else }}{{ $img.alt }}{{ end }}"
   loading="{{ .loading | default "lazy" }}"
-  decoding="async"
+  decoding="{{ if eq .fetchpriority "high" }}sync{{ else }}async{{ end }}"
   {{- with .fetchpriority }} fetchpriority="{{ . }}"{{ end }}>
 {{- end }}
