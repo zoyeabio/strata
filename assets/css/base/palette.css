@@ -44,6 +44,11 @@
   --error: var(--site-error);
 
   --shadow-card: 0 1px 2px rgb(16 24 40 / 0.05), 0 8px 24px rgb(16 24 40 / 0.06);
+
+  /* Placeholder under an image that has not decoded yet. A soft radial wash
+     reads as a tinted area instead of a hard empty box, which matters most
+     in dark mode where a flat --surface is nearly black. */
+  --media-placeholder: radial-gradient(120% 120% at 30% 0%, var(--surface-hover) 0%, var(--surface) 60%);
 }
 
 :root.dark {
@@ -67,5 +72,7 @@
   --error: var(--site-error);
 
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+
+  --media-placeholder: radial-gradient(120% 120% at 30% 0%, var(--surface-hover) 0%, var(--surface) 60%);
 }
 }

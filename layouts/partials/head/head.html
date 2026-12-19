@@ -64,6 +64,18 @@
   {{- $hero := partial "data/hero-image.html" . }}
   {{- if and $hero.ok $hero.srcset }}
   {{ printf `<link rel="preload" as="image" href="%s" imagesrcset="%s" imagesizes="%s">` $hero.url $hero.srcset $hero.sizes | safeHTML }}
+  {{- else if and (eq .Kind "home") .Params.featureimage }}
+  {{/* 首页关掉 showHero 时正文常用 figure 短代码放首图，那条路径不经过
+       data/hero-image.html，这里按同一解析器补一条预加载，避免首图与
+       卡片图同优先级并发。imagesizes 取 hero 预设，与 figure 在非文章页
+       的 content-image-sizes 结果一致，不会重复下载不同尺寸。 */}}
+  {{- with (partial "data/image-ref.html" (dict "page" .)) }}
+  {{- $img := partial "data/image-resource.html" (dict "ref" . "page" $ "role" "hero" "alt" ($.Params.featureimagealt | default $.Title)) }}
+  {{- $sizes := (partial "data/card-presets.html" "hero").sizes }}
+  {{- if and $img.ok $img.srcset }}
+  {{ printf `<link rel="preload" as="image" href="%s" imagesrcset="%s" imagesizes="%s">` $img.url $img.srcset $sizes | safeHTML }}
+  {{- end }}
+  {{- end }}
   {{- end }}
 
   {{/* Theme stylesheet: component files carry their own @layer wrappers,

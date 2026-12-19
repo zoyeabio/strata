@@ -25,6 +25,8 @@
     height   (string, optional) — height attribute, same override
     loading  (string, optional) — "lazy" (default: body images are lazy)
               or "eager"
+    fetchpriority (string, optional) — "high" for a hero figure, empty leaves
+              the attribute off
     role     (string, optional) — image role, "illustration" by default;
 
   Outputs: <figure>…</figure>; nothing when no source was declared. An
@@ -58,6 +60,7 @@
       "alt" $alt
       "sizes" $sizes
       "loading" (.loading | default "lazy")
+      "fetchpriority" .fetchpriority
       "width" .width
       "height" .height) }}
   {{- if .link }}

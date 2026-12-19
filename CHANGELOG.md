@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Home page hero preload.** A home page that turns `showHero` off and places
+  its hero through the `figure` shortcode now still gets a
+  `<link rel="preload" as="image">` for the feature image, resolved by the same
+  pipeline and the hero `sizes`, so the first screen image starts downloading
+  with the document instead of competing with every card image. A hero
+  `figure` also carries `fetchpriority="high"`.
 - **Organization description in the JSON-LD graph.** The Organization node
   now carries `description`, taken from `schemaDescription` and falling back to
   the site `description`, so search engines and AI answer engines get a one-line
@@ -36,6 +42,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`eagerCardCount` defaults to 2.** List pages used to load the first six
+  card images eagerly. Lowering the default hands the first screen's bandwidth
+  to the hero image; a site that wants the old behaviour sets the param back.
+- **Image placeholders use a soft radial wash.** Card media and page heroes sit
+  on `--media-placeholder` instead of a flat surface colour, so the moment
+  before an image decodes reads as a tinted area rather than an empty box —
+  most visible in dark mode, where the flat surface is nearly black.
 - **Home page `<title>` falls back to the home page title before the brand.**
   An unset `homeTitle` now yields the `title` of `content/_index.md`, so the
   home page can carry its full positioning phrase while inner pages keep

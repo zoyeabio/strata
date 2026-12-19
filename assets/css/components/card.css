@@ -47,7 +47,7 @@
 .card__media {
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: var(--surface);
+  background: var(--media-placeholder);
 }
 
 .card__image {

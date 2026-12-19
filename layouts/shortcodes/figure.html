@@ -32,4 +32,5 @@
     "width" (.Get "width")
     "height" (.Get "height")
     "loading" (.Get "loading")
+    "fetchpriority" (cond (eq (.Get "role") "hero") "high" "")
     "role" (.Get "role")) -}}

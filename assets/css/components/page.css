@@ -3,7 +3,7 @@
   margin-block: 32px;
   border-radius: 12px;
   overflow: hidden;
-  background: var(--surface);
+  background: var(--media-placeholder);
 }
 
 .page-hero__image {
