@@ -88,6 +88,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Brand logo carries a non-empty `alt`.** The header logo image shipped
+  `alt=""`, which Bing Webmaster Tools reports as a missing alt on every page
+  even though the image is decorative and the site name follows it as visually
+  hidden text. The image now uses the site title as alt text and keeps
+  `aria-hidden="true"`, so screen readers still read the name once while
+  scanners see a filled alt.
 - **`schemaDescription` is declared in the theme's own `params.toml`.** The
   v0.3.14 template read the key without defining it, so the gate requiring
   every template-read key to appear in `config/_default/params.toml` failed on
