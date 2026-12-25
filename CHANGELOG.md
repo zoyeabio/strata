@@ -113,6 +113,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- CI actions are pinned to commit identities, Hugo downloads are verified
+  against the release SHA-256, and PyYAML is installed at an exact version.
+- The default CSP no longer permits the retired YouTube thumbnail origin or a
+  pre-activation connection to YouTube.
+
+## [0.3.20] - 2026-12-25
+
+### Security
+
 - **Default CSP admits Cloudflare Web Analytics.** The shipped `_headers`
   adds `https://static.cloudflareinsights.com` to `script-src` and
   `https://cloudflareinsights.com` to `connect-src`, so a site with the
@@ -120,10 +129,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   browser blocks while its analytics stays silently at zero. The service sets
   no cookie and keeps no client-side state, so the privacy posture is
   unchanged; a site without the feature carries two unused origins.
-- CI actions are pinned to commit identities, Hugo downloads are verified
-  against the release SHA-256, and PyYAML is installed at an exact version.
-- The default CSP no longer permits the retired YouTube thumbnail origin or a
-  pre-activation connection to YouTube.
 
 ## [0.3.7] - 2026-12-15
 
